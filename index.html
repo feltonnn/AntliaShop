@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANTLIA — Sunglasses & Lifestyle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Funnel+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ─── NAVIGATION ─────────────────────────────── -->
+  <header class="nav-header" id="nav">
+    <nav class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="assets/logos/logo-white.svg" alt="Antlia" class="nav-logo-img nav-logo-light">
+        <img src="assets/logos/logo.svg"        alt=""       class="nav-logo-img nav-logo-dark" aria-hidden="true">
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active">Home</a></li>
+        <li><a href="#shop" class="nav-link">Shop</a></li>
+        <li><a href="#guides" class="nav-link">Guides</a></li>
+        <li><a href="#community" class="nav-link">Community</a></li>
+        <li><a href="#about" class="nav-link">About Us</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-icon-btn" aria-label="User account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="nav-icon-btn cart-btn" aria-label="Shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count">2</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="menuClose" aria-label="Close menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <ul class="mobile-nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#guides">Guides</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </div>
+
+  <!-- ─── CART DRAWER ─────────────────────────────── -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3 class="cart-title">Your Cart <span class="cart-badge">2</span></h3>
+      <button class="cart-close" id="cartClose" aria-label="Close cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="cart-items">
+      <div class="cart-item">
+        <div class="cart-item-img" style="background:#e8d5c4"></div>
+        <div class="cart-item-info">
+          <p class="cart-item-name">Catseye Classic</p>
+          <p class="cart-item-variant">Tortoise Shell</p>
+          <div class="cart-item-row">
+            <div class="qty-control">
+              <button>−</button>
+              <span>1</span>
+              <button>+</button>
+            </div>
+            <span class="cart-item-price">₱1,890</span>
+          </div>
+        </div>
+      </div>
+      <div class="cart-item">
+        <div class="cart-item-img" style="background:#b8c8e8"></div>
+        <div class="cart-item-info">
+          <p class="cart-item-name">Oversized Shield</p>
+          <p class="cart-item-variant">Midnight Black</p>
+          <div class="cart-item-row">
+            <div class="qty-control">
+              <button>−</button>
+              <span>1</span>
+              <button>+</button>
+            </div>
+            <span class="cart-item-price">₱2,190</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cart-upsell">
+      <p class="cart-upsell-label">Customers also wore</p>
+      <div class="cart-upsell-item">
+        <div class="cart-upsell-img" style="background:#d4b8c4"></div>
+        <div>
+          <p>Aviator Bold</p>
+          <p class="cart-item-price">₱1,690</p>
+        </div>
+        <button class="btn-ghost-sm">Add</button>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-promo">
+        <input type="text" placeholder="Promo code" class="promo-input">
+        <button class="btn-ghost-sm">Apply</button>
+      </div>
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <span>₱4,080</span>
+      </div>
+      <p class="cart-shipping-note">Shipping calculated at checkout</p>
+      <a href="#" class="btn-primary full-width">Checkout</a>
+      <a href="#" class="cart-continue">Continue Shopping</a>
+    </div>
+  </aside>
+
+  <!-- ─── 01 HERO ─────────────────────────────────── -->
+  <section class="hero" id="hero">
+    <!-- Desktop: video | Mobile: static image via CSS -->
+    <div class="hero-media">
+      <video class="hero-video" autoplay muted loop playsinline aria-hidden="true">
+        <!-- Replace src with actual campaign video -->
+        <source src="assets/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero-static-bg" aria-hidden="true"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">New Collection — 2025</p>
+      <h1 class="hero-headline">Dare to be<br>different.</h1>
+    </div>
+    <div class="hero-logo-watermark">
+      <img src="assets/wordmark/wordmark-white.svg" alt="Antlia" class="hero-wordmark-img">
+    </div>
+    <a href="#shop" class="hero-scroll">
+      Discover More
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+  </section>
+
+  <!-- ─── 02 BEST SELLERS ──────────────────────────── -->
+  <section class="section best-sellers" id="shop">
+    <div class="container">
+      <div class="section-header">
+        <p class="sec-label">02 — Shop</p>
+        <h2>Best Sellers</h2>
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="assets/products/atlas/colorway-2-shot-2.jpg" alt="Atlas sunglasses" class="product-img">
+            <button class="product-atc" aria-label="Add Atlas to cart">Add to Cart</button>
+          </div>
+          <div class="product-info">
+            <div class="product-tags">
+              <span class="tag">Catseye</span>
+              <span class="tag">UV400</span>
+              <span class="tag">New</span>
+            </div>
+            <h3 class="product-name">Atlas</h3>
+            <p class="product-price">₱1,890</p>
+            <div class="product-stars">
+              <span class="stars">★★★★★</span>
+              <span class="review-count">(48)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="assets/products/celeste/colorway-2-shot-2.jpg" alt="Celeste sunglasses" class="product-img">
+            <button class="product-atc" aria-label="Add Celeste to cart">Add to Cart</button>
+          </div>
+          <div class="product-info">
+            <div class="product-tags">
+              <span class="tag">Shield</span>
+              <span class="tag">UV400</span>
+            </div>
+            <h3 class="product-name">Celeste</h3>
+            <p class="product-price">₱2,190</p>
+            <div class="product-stars">
+              <span class="stars">★★★★★</span>
+              <span class="review-count">(32)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <div class="product-img product-img--placeholder"></div>
+            <button class="product-atc" aria-label="Add Orion to cart">Add to Cart</button>
+          </div>
+          <div class="product-info">
+            <div class="product-tags">
+              <span class="tag">Aviator</span>
+              <span class="tag">UV400</span>
+              <span class="tag">Coming Soon</span>
+            </div>
+            <h3 class="product-name">Orion</h3>
+            <p class="product-price">₱1,690</p>
+            <div class="product-stars">
+              <span class="stars">★★★★☆</span>
+              <span class="review-count">(61)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-cta">
+        <a href="#" class="btn-ghost">View More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 03 BRAND VISION ──────────────────────────── -->
+  <section class="section vision" id="about">
+    <div class="container">
+      <div class="vision-inner">
+        <div class="vision-accent-rect"></div>
+        <div class="vision-card">
+          <p class="sec-label" style="color: var(--cloudy-blue)">03 — Brand</p>
+          <h2 class="vision-headline">Dare to be<br><em>different.</em></h2>
+          <p class="vision-body">Born at the intersection of bold self-expression, street fashion, and community — Antlia is not just a sunglasses brand. It's a movement for the confident, the eccentric, and the unapologetically classy.</p>
+          <a href="#about" class="btn-ghost-light">Our Story</a>
+        </div>
+        <div class="vision-side">
+          <p class="vision-tagline">Community.<br>Craft.<br>Culture.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 04 PRODUCT FEATURE ───────────────────────── -->
+  <section class="section feature-block">
+    <div class="container">
+      <p class="sec-label" style="margin-bottom: 24px">04 — Featured</p>
+      <div class="feature-split">
+        <div class="feature-left">
+          <div class="feature-tags">
+            <span class="tag">Shield</span>
+            <span class="tag">UV400</span>
+            <span class="tag">Featured</span>
+          </div>
+          <h2 class="feature-product-name">Celeste</h2>
+          <p class="feature-desc">A bold shield silhouette with modern UV400 protection. Lightweight acetate frame, polarised lenses, and zero compromise on attitude. Made for those who see the world differently.</p>
+          <div class="feature-price">₱2,190</div>
+          <a href="#" class="btn-primary">Shop Now</a>
+        </div>
+        <div class="feature-right">
+          <div class="feature-img">
+            <img src="assets/products/celeste/victoria-in-celeste.jpg" alt="Victoria wearing Celeste sunglasses" class="feature-img-photo">
+            <div class="feature-img-overlay">
+              <span class="feature-img-label">Campaign 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 05 UGC GALLERY ───────────────────────────── -->
+  <section class="section ugc-section" id="community">
+    <div class="container">
+      <div class="ugc-header">
+        <div>
+          <p class="sec-label">05 — Community</p>
+          <h2>#SeeTheWorld</h2>
+        </div>
+        <a href="#" class="ugc-more-pill">View more →</a>
+      </div>
+      <div class="ugc-grid" id="ugcGrid">
+        <div class="ugc-col ugc-col-tall">
+          <div class="ugc-item ugc-tall" style="background: linear-gradient(160deg, #2d1515 0%, #690a08 100%)">
+            <div class="ugc-overlay">
+              <span class="ugc-handle">@antlia.official</span>
+            </div>
+          </div>
+        </div>
+        <div class="ugc-col ugc-col-stack">
+          <div class="ugc-item" style="background: linear-gradient(135deg, #111620 0%, #1e2d50 100%)">
+            <div class="ugc-overlay">
+              <span class="ugc-handle">@seetheworld_ph</span>
+            </div>
+          </div>
+          <div class="ugc-item" style="background: linear-gradient(135deg, #a4baff 0%, #7898e8 100%)">
+            <div class="ugc-overlay">
+              <span class="ugc-handle">@cupidscorner</span>
+            </div>
+          </div>
+        </div>
+        <div class="ugc-col ugc-col-stack ugc-col-third">
+          <div class="ugc-item" style="background: linear-gradient(160deg, #3a1a1a 0%, #301515 100%)">
+            <div class="ugc-overlay">
+              <span class="ugc-handle">@antlia_community</span>
+            </div>
+          </div>
+          <div class="ugc-item ugc-tall-alt" style="background: linear-gradient(135deg, #1a1a2e 0%, #111620 100%)">
+            <div class="ugc-overlay">
+              <span class="ugc-handle">@wearyourantlia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile UGC scroll strip -->
+      <div class="ugc-mobile-strip" id="ugcMobile">
+        <div class="ugc-strip-item" style="background: linear-gradient(160deg, #2d1515 0%, #690a08 100%)"></div>
+        <div class="ugc-strip-item" style="background: linear-gradient(135deg, #111620 0%, #1e2d50 100%)"></div>
+        <div class="ugc-strip-item" style="background: linear-gradient(135deg, #a4baff 0%, #7898e8 100%)"></div>
+        <div class="ugc-strip-item" style="background: linear-gradient(160deg, #3a1a1a 0%, #301515 100%)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 06 CLUB ANTLIA CTA ───────────────────────── -->
+  <section class="club-section" id="club">
+    <div class="club-banner">
+      <div class="container">
+        <p class="sec-label" style="color: var(--cloudy-blue)">06 — Club</p>
+        <h2 class="club-headline">Dare to be different.</h2>
+        <p class="club-sub">Join the Community.</p>
+      </div>
+    </div>
+    <div class="club-split">
+      <div class="club-photo">
+        <img src="assets/community/club-antlia.jpg" alt="Club Antlia community event" class="club-photo-img">
+        <div class="club-photo-text">Cupid's Corner<br>2025 →</div>
+      </div>
+      <div class="club-signup">
+        <p class="sec-label">Membership</p>
+        <div class="club-wordmark">Club<br>Antlia</div>
+        <p class="club-signup-desc">Be first to hear about drops, events, and members-only offers. No spam — only the good stuff.</p>
+        <form class="club-form" onsubmit="return false;">
+          <input type="email" placeholder="your@email.com" class="club-input" required>
+          <button type="submit" class="btn-primary">Join Now</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GUIDES PREVIEW ───────────────────────────── -->
+  <section class="section guides-section" id="guides">
+    <div class="container">
+      <p class="sec-label">Guides</p>
+      <h2>Style It Your Way</h2>
+      <div class="guides-grid">
+        <a href="#" class="guide-card">
+          <div class="guide-img" style="background: linear-gradient(135deg, #c9a882 0%, #8b6347 80%)"></div>
+          <div class="guide-info">
+            <span class="guide-tag">How To Wear</span>
+            <h3 class="guide-title">Catseye for Every Occasion</h3>
+            <p class="guide-excerpt">From brunch to after-dark — how to style the Catseye Classic across six looks.</p>
+          </div>
+        </a>
+        <a href="#" class="guide-card">
+          <div class="guide-img" style="background: linear-gradient(135deg, #a4baff 0%, #6b8adf 80%)"></div>
+          <div class="guide-info">
+            <span class="guide-tag">Brand Story</span>
+            <h3 class="guide-title">The Antlia Origin</h3>
+            <p class="guide-excerpt">How a community pop-up became a movement for bold self-expression.</p>
+          </div>
+        </a>
+        <a href="#" class="guide-card">
+          <div class="guide-img" style="background: linear-gradient(135deg, #2d1515 0%, #111620 80%)"></div>
+          <div class="guide-info">
+            <span class="guide-tag">Editorial</span>
+            <h3 class="guide-title">Cupid's Corner Recap</h3>
+            <p class="guide-excerpt">Inside our most talked-about community event — photos, moments, and the people who made it.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FAQ PREVIEW ──────────────────────────────── -->
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <p class="sec-label">10 — FAQ</p>
+      <h2>Common Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            How long does shipping take?
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>Metro Manila: 2–3 business days. Provincial: 4–7 business days. International shipping is available on selected items — contact us for rates.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            What is your return policy?
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>We accept returns within 14 days of delivery for items in original, unworn condition with tags attached. Sale items are final. Start a return from your account page.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            Are lenses UV-protected?
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>Yes — all Antlia lenses carry UV400 certification, blocking 100% of UVA and UVB rays. Polarised options are available on select styles.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            How do I care for my sunglasses?
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>Clean lenses with the included microfibre cloth. Store in the hardcase when not in use. Avoid leaving in direct sunlight (e.g., dashboard) for extended periods as heat warps the frame.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-top-inner">
+          <div class="footer-brand">
+            <img src="assets/logos/logo.svg" alt="Antlia" class="footer-logo">
+            <p class="footer-tagline">Sunglasses & Lifestyle</p>
+            <p class="footer-desc">Bold self-expression at the intersection of street fashion and community. Based in Manila, worn everywhere.</p>
+          </div>
+          <div class="footer-links-col">
+            <h4 class="footer-col-title">Shop</h4>
+            <ul>
+              <li><a href="#">New Arrivals</a></li>
+              <li><a href="#">Best Sellers</a></li>
+              <li><a href="#">Catseye</a></li>
+              <li><a href="#">Aviator</a></li>
+              <li><a href="#">Shield</a></li>
+            </ul>
+          </div>
+          <div class="footer-links-col">
+            <h4 class="footer-col-title">Explore</h4>
+            <ul>
+              <li><a href="#">Community</a></li>
+              <li><a href="#">Guides</a></li>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Club Antlia</a></li>
+            </ul>
+          </div>
+          <div class="footer-links-col">
+            <h4 class="footer-col-title">Follow Us</h4>
+            <div class="footer-social">
+              <a href="#" class="social-link" aria-label="Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                Instagram
+              </a>
+              <a href="#" class="social-link" aria-label="TikTok">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.75a8.27 8.27 0 004.83 1.55V6.85a4.85 4.85 0 01-1.06-.16z"/></svg>
+                TikTok
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-wordmark-bar">
+      <img src="assets/wordmark/wordmark-white.svg" alt="Antlia" class="footer-wordmark">
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-inner">
+          <p>Club Antlia</p>
+          <p class="footer-copy">© 2025 Antlia Brand. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

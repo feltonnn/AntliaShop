@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(open /Users/feltonlim/Documents/Coding-Projects/Antlia/index.html)",
+      "Bash(vercel --version)",
+      "Bash(git --version)",
+      "Bash(npm --version)"
+    ]
+  }
+}
