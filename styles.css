@@ -697,7 +697,8 @@ p { color: #3a3028; }
   z-index: 0;
 }
 .vision-card {
-  background: var(--starry-blue);
+  /* background: var(--starry-blue); */
+  background: url('./assets/DareToBeDifferent.png') no-repeat center/cover;
   border-radius: var(--radius-lg);
   padding: 64px 56px;
   position: relative;
@@ -742,7 +743,8 @@ p { color: #3a3028; }
   min-height: 520px;
 }
 .feature-left {
-  background: var(--cloudy-blue);
+  /* background: var(--cloudy-blue); */
+  background: url('./assets/testgradient.png') no-repeat center/cover;
   padding: 56px 52px;
   display: flex;
   flex-direction: column;
